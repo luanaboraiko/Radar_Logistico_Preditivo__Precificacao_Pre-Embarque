@@ -1,3 +1,11 @@
+import sklearn.compose._column_transformer as ct
+
+if not hasattr(ct, "_RemainderColsList"):
+    class _RemainderColsList(list):
+        pass
+    ct._RemainderColsList = _RemainderColsList
+
+
 import os
 import json
 import joblib
