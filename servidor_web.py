@@ -639,7 +639,9 @@ def prever():
         dados_entrada["peso_total_frete_t"] = peso
 
     df_sim = pd.DataFrame([dados_entrada])[sistema["colunas_entrada"]]
-
+for col in df_sim.columns:
+    if isinstance(df_sim[col].dtype, pd.IntervalDtype) or df_sim[col].dtype.name == "category" or df_sim[col].dtype == object:
+        df_sim[col] = df_sim[col].astype(str)
     unit_ia = float(np.expm1(modelo.predict(df_sim)[0]))
     total_ia = unit_ia * peso
 
