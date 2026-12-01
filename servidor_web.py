@@ -653,7 +653,7 @@ for col in df_sim.columns:
 
     piso_rs = max(piso_rs, total_ia * 0.90)
     teto_rs = min(teto_rs, total_ia * 1.12)
-    return jsonify({
+        return jsonify({
         "unit_ia": round(unit_ia, 2),
         "total_ia": round(total_ia, 2),
         "unit_orcado": round(unit_orcado, 2),
